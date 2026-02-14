@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kivircik kafa 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f8c6d4;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 30px;
+      color: black; 
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    #finalMessage {
+      font-size: 2em;
+      color: black;
+      opacity: 0;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-family: 'Times New Roman', Times, serif;
+      margin-top: 30px;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+      max-width: 600px;
+      margin: 20px auto;
+      display: none;
+    }
+
+    button {
+      font-size: 1.5em;
+      padding: 15px 30px;
+      margin: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      background-color: #ff6491;
+      color: white;
+    }
+
+    button:hover {
+      background-color: #ff4171;
+    }
+
+    .confetti {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: blue; 
+      animation: confetti-fall 3s ease-in-out infinite;
+    }
+
+    @keyframes confetti-fall {
+      0% { opacity: 1; transform: translateY(-100vh) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+    }
+
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: #ff6491;
+      clip-path: polygon(50% 0%, 0% 50%, 50% 100%, 100% 50%);
+      opacity: 0;
+      animation: heart-fall 2s ease-out infinite;
+    }
+
+    @keyframes heart-fall {
+      0% { opacity: 1; transform: translateY(-100px) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(100px) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>ASKIM SELAM 💖</h1>
+    <button id="startBtn">selam</button>
+    <div id="finalMessage"></div>
+    <div id="confetti" class="confetti"></div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const finalMessage = document.getElementById("finalMessage");
+    const confettiContainer = document.getElementById("confetti");
+
+    function generateConfetti() {
+      const confettiPiece = document.createElement("div");
+      confettiPiece.classList.add("confetti-piece");
+
+      const randomX = Math.random() * 100 - 50;
+      const randomDelay = Math.random() * 1 + 1;
+      confettiPiece.style.left = `${randomX}%`;
+      confettiPiece.style.animationDelay = `${randomDelay}s`;
+
+      confettiContainer.appendChild(confettiPiece);
+
+      setTimeout(() => { confettiPiece.remove(); }, 3000); 
+    }
+
+    function generateHearts() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      const randomX = Math.random() * 100 - 50;
+      heart.style.left = `${randomX}%`;
+
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 2000);
+    }
+
+    setInterval(generateConfetti, 200); 
+    setInterval(generateHearts, 300); 
+
+    startBtn.addEventListener("click", function () {
+  startBtn.style.display = "none"; 
+  finalMessage.style.display = "block";   
+  finalMessage.style.opacity = "1";      
+  animateMessage(`selam kucuk beyinli mertlolu <3
+saka yaptim kizma
+benim icin cok ozel ve degerlisin
+sevgililer gunumuz kutlu olsun
+iyiki tanismisiz
+seni herseyden cok seviyorum canim sevgilim
+caylak yazilimci manita farki dimi askim`);
+});
+
+    function animateMessage(message) {
+      let i = 0;
+      finalMessage.innerHTML = '';
+      let interval = setInterval(() => {
+        finalMessage.innerHTML += message.charAt(i);
+        i++;
+        if (i >= message.length) clearInterval(interval);
+      }, 100); // Mesaj yavaşça yazılıyor
+    }
+  </script>
+ <div style="text-align: center; margin-top: 30px;">
+    <iframe data-testid="embed-iframe" style="border-radius:12px" 
+      src="https://open.spotify.com/embed/track/1MB0IB0eIGgy0eZupAecAI?utm_source=generator" 
+      width="100%" height="352" frameBorder="0" allowfullscreen="" 
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+    </iframe>
+  </div>
+
+</body>
+</html>
+
+
